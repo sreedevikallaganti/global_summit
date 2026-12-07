@@ -219,6 +219,8 @@ async function addRegistration(p) {
   const dialCountry = ['IN', 'AE'].includes(p.phoneCountry) ? p.phoneCountry : undefined;
   const phone = parsePhoneNumberFromString(String(p.phone).trim(), dialCountry);
   if (!phone || !phone.isValid()) throw new UserError('phone');
+  // India: mobile numbers only (10 digits starting 6-9); the library also accepts landlines like 1234567890
+  if (phone.country === 'IN' && !/^[6-9]\d{9}$/.test(phone.nationalNumber)) throw new UserError('phone');
   p.phone = phone.formatInternational();
 
   // Already registered? (same email or same phone number, in either form)
