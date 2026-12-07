@@ -307,6 +307,10 @@ const DEV_ORIGINS = [
 ];
 
 http.createServer((req, res) => {
+  // Basic browser protections: no showing the page inside another site's frame, no guessing file types
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   if (DEV_ORIGINS.includes(req.headers.origin)) res.setHeader('Access-Control-Allow-Origin', req.headers.origin);
   if (req.url === '/api/register' && req.method === 'POST') {
     let body = '';

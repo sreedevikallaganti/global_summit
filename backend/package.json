@@ -4,8 +4,8 @@
   "description": "Registration backend for Invest Telangana Global Summit 2026",
   "main": "server.js",
   "scripts": {
-    "start": "node --env-file=.env server.js",
-    "dev": "node --watch --env-file=.env server.js"
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js"
   },
   "type": "commonjs",
   "dependencies": {
@@ -13,6 +13,6 @@
   },
   "private": true,
   "engines": {
-    "node": ">=20.6"
+    "node": ">=22.9"
   }
 }
