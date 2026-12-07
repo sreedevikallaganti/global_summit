@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#075d91">
+    <title>Invest Telangana Global Summit 2026| Visitor Registration</title>
+    <link rel="icon" type="image/png" href="assets/images/invest-telangana-summit-logo.png">
+    <style>
+        :root {
+            --navy: #123d60;
+            --blue: #075d91;
+            --blue2: #0d78ad;
+            --red: #c3262e;
+            --sky: #eaf7ff;
+            --line: #c9e1ef;
+            --muted: #6b8292
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(180deg, #eaf7ff 0, #fff 42%, #eef9ff 100%);
+            font-family: Inter, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+            color: var(--navy)
+        }
+
+        .page {
+            width: min(100%, 560px);
+            margin: auto;
+            padding: 14px 14px 28px
+        }
+
+        .brands {
+            margin: 4px 0 12px;
+            padding: 4px 2px
+        }
+
+        .brand-row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            justify-items: center;
+            gap: 12px
+        }
+
+        .brands img {
+            display: block;
+            object-fit: contain;
+            mix-blend-mode: multiply
+        }
+
+        .brands .emblem {
+            height: 72px;
+            width: 72px
+        }
+
+        .brands .summit {
+            height: 56px;
+            width: auto;
+            max-width: 160px
+        }
+
+        .brand-divider {
+            width: 1px;
+            height: 64px;
+            background: #b5c4ce
+        }
+
+        .brand-bottom {
+            margin-top: 8px
+        }
+
+        .brands .company {
+            height: 60px;
+            width: auto;
+            max-width: 240px;
+            margin: 0 auto
+        }
+
+        .present {
+            text-align: center;
+            letter-spacing: 6px;
+            font-size: 11px;
+            color: #246181;
+            margin-top: 3px
+        }
+
+        .title {
+            font: 700 clamp(38px, 11vw, 58px)/.95 Georgia, serif;
+            text-align: center;
+            margin: 7px 0;
+            color: #142f4c
+        }
+
+        .title span,
+        .red {
+            color: var(--red)
+        }
+
+        .subtitle {
+            text-align: center;
+            letter-spacing: 4px;
+            font-size: 12px;
+            color: #205879;
+            margin: 10px 0 7px
+        }
+
+        .strap {
+            text-align: center;
+            color: #b5262e;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 17px
+        }
+
+        /* "Already registered? Check here": search by mobile, email or name */
+        .lookup-card {
+            margin: 13px 0 0
+        }
+
+        .lookup-card label {
+            margin-top: 0
+        }
+
+        .lookup-row {
+            display: flex;
+            gap: 8px
+        }
+
+        .lookup-row select {
+            flex: 0 0 100px;
+            font-weight: 700
+        }
+
+        .lookup-row input {
+            flex: 1;
+            min-width: 0
+        }
+
+        .lookup-btn {
+            flex: 0 0 auto;
+            height: 46px;
+            padding: 0 18px;
+            border: 0;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #075d91, #0b72a4);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer
+        }
+
+        .lookup-btn:disabled {
+            opacity: .6;
+            cursor: wait
+        }
+
+        .lookup-result {
+            margin: 10px 0 0;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 600
+        }
+
+        .lookup-result[hidden] {
+            display: none
+        }
+
+        .lookup-result.found {
+            background: #e9f3fb;
+            color: var(--blue);
+            border: 1px solid #c6dcee
+        }
+
+        .lookup-result.missing {
+            background: #fff4f4;
+            color: #b42f2f;
+            border: 1px solid #f4cccc
+        }
+
+        .lookup-result.error {
+            background: #fff8e8;
+            color: #8a5a00;
+            border: 1px solid #f1dfb2
+        }
+
+        /* Registration details of a person who is already registered */
+        .reg-details {
+            position: relative;
+            margin: 12px 0 0;
+            padding: 16px 16px 14px 20px;
+            border-radius: 14px;
+            background: #fff;
+            border: 1px solid #d8e8f3;
+            box-shadow: 0 8px 22px #0b52781a;
+            color: var(--navy);
+            font-weight: 400;
+            overflow: hidden;
+            animation: rise .35s ease-out both
+        }
+
+        /* blue accent strip down the left edge */
+        .reg-details::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(180deg, #0d78ad, #104c76)
+        }
+
+        .reg-details-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 12px;
+            margin-bottom: 4px;
+            border-bottom: 1px dashed #d8e6f1
+        }
+
+        .reg-avatar {
+            flex: 0 0 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #104c76, #0d78ad);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: .5px
+        }
+
+        .reg-who {
+            flex: 1;
+            min-width: 0
+        }
+
+        .reg-who b {
+            display: block;
+            font-size: 16px;
+            overflow-wrap: anywhere
+        }
+
+        .reg-who small {
+            display: block;
+            margin-top: 1px;
+            color: var(--muted);
+            font-size: 12.5px
+        }
+
+        .reg-badge {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #e6f4ec;
+            color: #1d7a46;
+            font-size: 11.5px;
+            font-weight: 800
+        }
+
+        .reg-badge::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor
+        }
+
+        .reg-details dl {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px 16px;
+            margin: 0
+        }
+
+        .reg-details dl>div {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            padding: 8px 0
+        }
+
+        .reg-ico {
+            flex: 0 0 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: #eaf4fb
+        }
+
+        .reg-ico svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: var(--blue2);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .reg-details dt {
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            color: #7a93a8
+        }
+
+        .reg-details dd {
+            margin: 1px 0 0;
+            font-size: 13.5px;
+            font-weight: 700;
+            overflow-wrap: anywhere
+        }
+
+        @media(max-width:420px) {
+            .reg-details dl {
+                grid-template-columns: 1fr
+            }
+
+            .lookup-row {
+                flex-wrap: wrap
+            }
+
+            .lookup-row input {
+                flex-basis: calc(100% - 108px)
+            }
+
+            .lookup-btn {
+                width: 100%
+            }
+        }
+
+        /* Step 1: registration type picker */
+        .type-card {
+            margin: 13px 0
+        }
+
+        .type-card h3 {
+            margin: 0 0 4px
+        }
+
+        .type-note {
+            margin: 0 0 12px;
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        .type-card label {
+            margin-top: 0
+        }
+
+        /* The forms stay hidden until a registration type is chosen, then slide in */
+        .reg-form {
+            display: none
+        }
+
+        .reg-form.show {
+            display: block;
+            animation: formIn .35s ease
+        }
+
+        @keyframes formIn {
+            from { opacity: 0; transform: translateY(12px) }
+            to { opacity: 1; transform: none }
+        }
+
+        /* Success screen (covers the whole page): blue tick with ripples and confetti, then the registration details */
+        .success {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            padding: 28px 20px;
+            overflow-y: auto; /* long content on small phones can scroll */
+            background:
+                radial-gradient(circle at 50% 0, #e3f2fd 0, transparent 55%),
+                #fff;
+            animation: fadeIn .3s ease
+        }
+
+        .success[hidden] {
+            display: none
+        }
+
+        .success-box {
+            width: 100%;
+            max-width: 440px;
+            margin: auto; /* centred, but never cut off when taller than the screen */
+            text-align: center;
+            animation: boxIn .45s cubic-bezier(.2, 1.3, .4, 1)
+        }
+
+        .success-box .eyebrow {
+            display: inline-block;
+            margin: 0 0 10px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: #e6f1f8;
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px
+        }
+
+        .success-box h2 {
+            margin: 0 0 8px;
+            font: 700 30px/1.2 Georgia, serif;
+            color: var(--navy)
+        }
+
+        .success-box .lead {
+            margin: 0 0 22px;
+            color: #4f6b80;
+            font-size: 15px;
+            line-height: 1.55
+        }
+
+        .tick-wrap {
+            position: relative;
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 22px
+        }
+
+        /* two expanding rings behind the tick */
+        .tick-wrap::before,
+        .tick-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 3px solid var(--blue2);
+            opacity: 0;
+            animation: ripple 1.2s ease-out .35s 2
+        }
+
+        .tick-wrap::after {
+            animation-delay: .7s
+        }
+
+        .tick {
+            position: relative;
+            width: 100%;
+            height: 100%
+        }
+
+        .tick-circle {
+            fill: var(--blue);
+            transform-origin: 60px 60px;
+            animation: circleIn .5s cubic-bezier(.2, 1.4, .4, 1) both
+        }
+
+        .tick-mark {
+            fill: none;
+            stroke: #fff;
+            stroke-width: 9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 80;
+            stroke-dashoffset: 80;
+            animation: drawTick .45s ease-out .45s forwards
+        }
+
+        /* confetti bursting out from the tick */
+        .confetti {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            pointer-events: none
+        }
+
+        .confetti i {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            margin: -4px;
+            border-radius: 2px;
+            background: var(--c);
+            opacity: 0;
+            animation: burst 1s cubic-bezier(.15, .7, .3, 1) .35s forwards
+        }
+
+        .confetti i:nth-child(3n) {
+            border-radius: 50%
+        }
+
+        .confetti i:nth-child(4n) {
+            width: 5px;
+            height: 11px
+        }
+
+        /* Registration details, styled like a pass */
+        .pass {
+            position: relative;
+            text-align: left;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #d5e6f3;
+            box-shadow: 0 16px 36px #0b52781f;
+            margin: 0 0 24px;
+            animation: rise .4s ease-out .5s both
+        }
+
+        .pass-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 14px 18px;
+            background: linear-gradient(135deg, #104c76, #0875aa);
+            color: #fff
+        }
+
+        .pass-head b {
+            font-size: 12px;
+            letter-spacing: 1.5px
+        }
+
+        .pass-head span {
+            font-size: 11.5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #ffffff26;
+            white-space: nowrap
+        }
+
+        .pass dl {
+            margin: 0;
+            padding: 6px 18px 10px
+        }
+
+        .pass dl div {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 10px 0
+        }
+
+        .pass dl div+div {
+            border-top: 1px dashed #dbe7f1
+        }
+
+        .pass svg {
+            flex: 0 0 18px;
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            stroke: var(--blue2);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .pass dt {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #7a93a8;
+            text-transform: uppercase
+        }
+
+        .pass dd {
+            margin: 2px 0 0;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--navy)
+        }
+
+        .success-box .submit {
+            animation: rise .4s ease-out .75s both
+        }
+
+        @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+        @keyframes boxIn { from { opacity: 0; transform: scale(.9) } to { opacity: 1; transform: none } }
+        @keyframes circleIn { 0% { transform: scale(0) } 100% { transform: scale(1) } }
+        @keyframes drawTick { to { stroke-dashoffset: 0 } }
+        @keyframes ripple { 0% { opacity: .55; transform: scale(1) } 100% { opacity: 0; transform: scale(1.7) } }
+        @keyframes rise { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+        @keyframes burst {
+            0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(1) }
+            100% { opacity: 0; transform: rotate(var(--a)) translateY(var(--d)) rotate(220deg) scale(.6) }
+        }
+
+        /* Phones: a little more compact so everything fits on one screen */
+        @media (max-width: 480px) {
+            .success { padding: 20px 16px }
+            .tick-wrap { width: 84px; height: 84px; margin-bottom: 16px }
+            .success-box h2 { font-size: 25px }
+            .success-box .lead { font-size: 14px; margin-bottom: 16px }
+            .pass-head { padding: 12px 16px }
+            .pass-head b { font-size: 11px; letter-spacing: 1px }
+            .pass dl { padding: 4px 16px 6px }
+            .pass dl div { padding: 8px 0 }
+            .pass { margin-bottom: 18px }
+        }
+
+        /* People who turn off animations in their device settings get the final state straight away */
+        @media (prefers-reduced-motion: reduce) {
+            .success, .success-box, .tick-circle, .reg-form.show, .pass, .success-box .submit, .reg-details { animation: none }
+            .tick-wrap::before, .tick-wrap::after, .confetti { display: none }
+            .tick-mark { animation: none; stroke-dashoffset: 0 }
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: 0 8px 26px #1a577012
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin: 0 0 14px;
+            color: var(--blue)
+        }
+
+        label {
+            font-size: 12px;
+            font-weight: 800;
+            display: block;
+            margin: 11px 0 6px
+        }
+
+        input,
+        select {
+            width: 100%;
+            height: 46px;
+            border: 1px solid #bcd8e8;
+            border-radius: 10px;
+            background: #fff;
+            padding: 0 12px;
+            font-size: 14px;
+            outline: none;
+            color: #38566e
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #55a5d1;
+            box-shadow: 0 0 0 3px #5ba9d11c
+        }
+
+        /* Invalid fields turn red: after the user leaves a field they typed in, or after a failed submit */
+        input.touched:invalid,
+        select.touched:invalid,
+        .was-validated input:invalid,
+        .was-validated select:invalid {
+            border-color: var(--red);
+            background: #fff6f6
+        }
+
+        input.touched:invalid:hover,
+        input.touched:invalid:focus,
+        select.touched:invalid:hover,
+        select.touched:invalid:focus,
+        .was-validated input:invalid:hover,
+        .was-validated input:invalid:focus,
+        .was-validated select:invalid:hover,
+        .was-validated select:invalid:focus {
+            border-color: var(--red);
+            box-shadow: 0 0 0 3px #c3262e26
+        }
+
+        .was-validated .check input:invalid {
+            outline: 2px solid var(--red);
+            outline-offset: 1px
+        }
+
+        .was-validated .check input:invalid + label {
+            color: var(--red)
+        }
+
+        .phone-row {
+            display: flex;
+            gap: 8px
+        }
+
+        .phone-row .dial {
+            flex: 0 0 112px;
+            padding: 0 6px 0 10px
+        }
+
+        .phone-row input {
+            flex: 1;
+            min-width: 0
+        }
+
+        .field-hint {
+            display: none;
+            color: var(--red);
+            font-size: 11.5px;
+            margin-top: 5px
+        }
+
+        .phone-row:has(input.touched:invalid) + .field-hint,
+        .was-validated .phone-row:has(input:invalid) + .field-hint,
+        input.touched:invalid + .field-hint,
+        .was-validated input:invalid + .field-hint {
+            display: block
+        }
+
+        .hp {
+            position: absolute;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden
+        }
+
+        .check {
+            display: flex;
+            gap: 9px;
+            align-items: flex-start;
+            margin: 14px 0;
+            font-size: 11.5px;
+            color: #627a8d
+        }
+
+        .check label {
+            display: inline;
+            font-size: inherit;
+            font-weight: 400;
+            margin: 0;
+            cursor: pointer
+        }
+
+        .check input {
+            width: 17px;
+            height: 17px;
+            margin-top: 0
+        }
+
+        .submit {
+            width: 100%;
+            height: 48px;
+            border: 0;
+            border-radius: 11px;
+            background: linear-gradient(90deg, #075d91, #0b72a4);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 800
+        }
+
+        .form-msg {
+            margin: 12px 0 0;
+            font-size: 14px;
+            text-align: center;
+            min-height: 1em;
+        }
+
+        .form-msg.ok {
+            color: #1a7f37;
+        }
+
+        .form-msg.err {
+            color: #c62828;
+        }
+
+        .submit:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .event {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 14px 0
+        }
+
+        /* Date and venue: blue cards (the colour of the old banner) */
+        .event>div {
+            background: linear-gradient(135deg, #104c76, #0875aa);
+            border-radius: 14px;
+            padding: 14px;
+            color: #fff;
+            box-shadow: 0 10px 25px #0b527822
+        }
+
+        .event b {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            color: #a9dcff;
+            margin-bottom: 6px
+        }
+
+        .event span {
+            font-size: 12px
+        }
+
+        .days {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: .3px;
+            margin-bottom: 2px
+        }
+
+        .event .month {
+            display: block;
+            font-size: 12px;
+            font-weight: 400;
+            color: #d3e9f7
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px
+        }
+
+        .footer small {
+            letter-spacing: 3px;
+            font-size: 9px;
+            color: #547286
+        }
+
+        .footer strong {
+            display: block;
+            font: 700 28px Georgia, serif;
+            margin: 5px
+        }
+
+        .footer .subtitle {
+            margin: 5px 0 0;
+            font-size: 10px
+        }
+
+        .privacy {
+            text-align: center;
+            color: #8094a2;
+            font-size: 10px;
+            margin-top: 13px
+        }
+
+        @media(max-width:360px) {
+            .page {
+                padding: 10px
+            }
+
+            .title {
+                font-size: 36px
+            }
+
+            .brands .emblem {
+                height: 58px;
+                width: 58px
+            }
+
+            .brands .summit {
+                height: 44px
+            }
+
+            .brands .company {
+                height: 50px
+            }
+
+            .event {
+                grid-template-columns: 1fr
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page">
+        <header>
+            <div class="brands">
+                <div class="brand-row">
+                    <img class="emblem" src="assets/images/telangana-emblem.webp" alt="Government of Telangana">
+                    <span class="brand-divider" aria-hidden="true"></span>
+                    <img class="summit" src="assets/images/invest-telangana-summit-logo.png"
+                        alt="Invest Telangana Global Summit 2026">
+                </div>
+                <div class="brand-bottom">
+                    <img class="company" src="assets/images/brihaspathi-logo.png"
+                        alt="Brihaspathi Technologies Limited">
+                </div>
+            </div>
+            <div class="present">JOIN US AT</div>
+            <div class="title">Invest Telangana Global Summit, <span>2026</span></div>
+            <div class="subtitle">AI INNOVATION AND SMART INFRASTRUCTURE SOLUTIONS</div>
+            <div class="strap">Proudly Building India&rsquo;s Smart Critical Infrastructure</div>
+        </header>
+        <div class="event">
+            <div><b>DATE</b>
+                <div class="days">7 &middot; 8 &middot; 9</div>
+                <time class="month" datetime="2026-12-07/2026-12-09">December 2026</time>
+            </div>
+            <div><b>VENUE</b>
+                <div class="days">Stall No. 49B</div>
+                <span class="month">Bharat Future City, Hyderabad</span>
+            </div>
+        </div>
+        <!-- Already registered? Search the sheet by mobile, email or name -->
+        <form class="card lookup-card" id="lookupForm" novalidate autocomplete="off">
+            <label for="lookupQ">Already registered? Check here</label>
+            <div class="lookup-row">
+                <select id="lookupBy" aria-label="Search by">
+                    <option value="all">All</option>
+                    <option value="phone">Mobile</option>
+                    <option value="email">Email</option>
+                    <option value="name">Name</option>
+                </select>
+                <input id="lookupQ" placeholder="Mobile, Email or Name" maxlength="100">
+                <button type="submit" class="lookup-btn" id="lookupBtn">Search</button>
+            </div>
+            <div class="lookup-result" id="lookupResult" role="status" aria-live="polite" hidden></div>
+        </form>
+        <!-- Step 1: pick the registration type; the matching form appears below -->
+        <div class="card type-card">
+            <h3>New visitor? Register here</h3>
+            <p class="type-note">Choose your registration type to get started.</p>
+            <label for="regType">Registration Type *</label>
+            <select id="regType" autocomplete="off" onchange="chooseType(this.value)">
+                <option value="" selected disabled>Select registration type</option>
+                <option value="individual">Individual</option>
+                <option value="business">Business</option>
+            </select>
+        </div>
+        <form id="individual" class="card reg-form" data-form-type="individual" novalidate autocomplete="off">
+            <h3>Individual Registration</h3>
+            <label for="ind-fullName">Full Name *</label><input autocomplete="off" id="ind-fullName" name="fullName" placeholder="Enter your full name" maxlength="100" pattern="(?=(?:.*\p{L}){2})[\p{L}\p{M}]+(?: [\p{L}\p{M}]+)*" required>
+            <small class="field-hint">Use letters only (at least 2), e.g. Ravi Kumar.</small>
+            <label for="ind-email">Email Address *</label><input id="ind-email" name="email" type="email" placeholder="e.g. name@example.com" maxlength="100" pattern="[A-Za-z0-9_%+\-]+(?:\.[A-Za-z0-9_%+\-]+)*@[A-Za-z0-9](?:[A-Za-z0-9\-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9\-]*[A-Za-z0-9])?)*\.[A-Za-z]{2,}" autocomplete="off" required>
+            <small class="field-hint">Enter a valid email, e.g. name@company.com.</small>
+            <label for="ind-phone">Phone Number *</label>
+            <div class="phone-row"><select autocomplete="off" name="phoneCountry" class="dial" aria-label="Country code" required></select><input
+                    id="ind-phone" name="phone" type="tel" placeholder="Mobile number" autocomplete="off" required></div>
+            <small class="field-hint">Enter a valid phone number for the selected country.</small>
+            <label for="ind-designation">Designation</label><input autocomplete="off" id="ind-designation" name="designation" placeholder="Enter designation" maxlength="100" pattern="(?=(?:.*\p{L}){2})[\p{L}\p{M}]+(?: [\p{L}\p{M}]+)*">
+            <small class="field-hint">Use letters only (at least 2), e.g. Senior Manager.</small>
+            <label for="ind-organization">Organization / Company</label><input autocomplete="off" id="ind-organization" name="organization" placeholder="Enter organization" maxlength="100" pattern="(?=.*\p{L})(?=(?:.*[\p{L}\p{M}0-9]){2})[\p{L}\p{M}0-9]+(?: [\p{L}\p{M}0-9]+)*">
+            <small class="field-hint">Letters and numbers only (at least 2, including a letter), e.g. Brihaspathi Technologies.</small>
+            <label for="ind-purpose">Purpose of Visit</label><select autocomplete="off" id="ind-purpose" name="purpose">
+                <option value="">Select purpose</option>
+                <option>Business Networking</option>
+                <option>Investment</option>
+                <option>Partnership</option>
+                <option>General Visit</option>
+            </select>
+            <!-- Honeypot: hidden from people, only spam bots fill it in -->
+            <div class="hp" aria-hidden="true"><label>Leave this empty<input name="hp" tabindex="-1" autocomplete="off"></label></div>
+            <div class="check"><input type="checkbox" id="ind-terms" name="termsAccepted" value="Yes" required><label for="ind-terms">I agree to the
+                    Terms &amp; Conditions and Privacy Policy.</label>
+            </div><button type="submit" class="submit">Register Now →</button>
+            <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+        <form id="business" class="card reg-form" data-form-type="business" novalidate autocomplete="off">
+            <h3>Business Registration</h3>
+            <label for="biz-companyName">Organization / Company Name *</label><input autocomplete="off" id="biz-companyName" name="companyName" placeholder="Enter company name" maxlength="100" pattern="(?=.*\p{L})(?=(?:.*[\p{L}\p{M}0-9]){2})[\p{L}\p{M}0-9]+(?: [\p{L}\p{M}0-9]+)*"
+                required>
+            <small class="field-hint">Letters and numbers only (at least 2, including a letter), e.g. Brihaspathi Technologies.</small>
+            <label for="biz-contactPerson">Contact Person Name *</label><input autocomplete="off" id="biz-contactPerson" name="contactPerson" placeholder="Enter contact person" maxlength="100" pattern="(?=(?:.*\p{L}){2})[\p{L}\p{M}]+(?: [\p{L}\p{M}]+)*" required>
+            <small class="field-hint">Use letters only (at least 2), e.g. Ravi Kumar.</small>
+            <label for="biz-email">Business Email *</label><input id="biz-email" name="email" type="email" placeholder="e.g. name@company.com" maxlength="100" pattern="[A-Za-z0-9_%+\-]+(?:\.[A-Za-z0-9_%+\-]+)*@[A-Za-z0-9](?:[A-Za-z0-9\-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9\-]*[A-Za-z0-9])?)*\.[A-Za-z]{2,}" autocomplete="off" required>
+            <small class="field-hint">Enter a valid email, e.g. name@company.com.</small>
+            <label for="biz-phone">Phone Number *</label>
+            <div class="phone-row"><select autocomplete="off" name="phoneCountry" class="dial" aria-label="Country code" required></select><input
+                    id="biz-phone" name="phone" type="tel" placeholder="Mobile number" autocomplete="off" required></div>
+            <small class="field-hint">Enter a valid phone number for the selected country.</small>
+            <label for="biz-designation">Designation *</label><input autocomplete="off" id="biz-designation" name="designation" placeholder="Enter designation" maxlength="100" pattern="(?=(?:.*\p{L}){2})[\p{L}\p{M}]+(?: [\p{L}\p{M}]+)*" required>
+            <small class="field-hint">Use letters only (at least 2), e.g. Senior Manager.</small>
+            <label for="biz-website">Website</label><input id="biz-website" name="website" type="url" placeholder="e.g. mychoice.com" maxlength="200" autocomplete="off"
+                pattern="https?:\/\/[A-Za-z0-9](?:[A-Za-z0-9\-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9\-]*[A-Za-z0-9])?)*\.[A-Za-z]{2,}(?::\d{1,5})?(?:[\/?#]\S*)?">
+            <small class="field-hint">Enter a valid website, e.g. mychoice.com (https:// is added for you).</small>
+            <label for="biz-businessType">Business Type *</label><select autocomplete="off" id="biz-businessType" name="businessType" required>
+                <option value="">Select business type</option>
+                <option>Private Company</option>
+                <option>Government</option>
+                <option>Investor</option>
+                <option>Startup</option>
+                <option>Other</option>
+            </select>
+            <!-- Honeypot: hidden from people, only spam bots fill it in -->
+            <div class="hp" aria-hidden="true"><label>Leave this empty<input name="hp" tabindex="-1" autocomplete="off"></label></div>
+            <div class="check"><input type="checkbox" id="biz-terms" name="termsAccepted" value="Yes" required><label for="biz-terms">I agree to the
+                    Terms &amp; Conditions and Privacy Policy.</label>
+            </div><button type="submit" class="submit">Register Now →</button>
+            <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+        <footer class="footer"><small>WE LOOK FORWARD TO WELCOMING YOU AT</small><strong>Invest Telangana Global Summit
+                <span>2026</span></strong>
+            <div class="subtitle">AI INNOVATION AND SMART INFRASTRUCTURE SOLUTIONS</div>
+            <div class="privacy">Your registration information will be used only for event coordination.</div>
+        </footer>
+    </main>
+
+    <!-- Shown after a successful registration: animated blue tick, confetti and the registration details -->
+    <div id="success" class="success" role="dialog" aria-modal="true" aria-labelledby="success-title" hidden>
+        <div class="success-box">
+            <div class="tick-wrap">
+                <div class="confetti" aria-hidden="true"><i style="--a:0deg;--d:-78px;--c:#075d91"></i><i style="--a:20deg;--d:-92px;--c:#0d78ad"></i><i style="--a:40deg;--d:-106px;--c:#c3262e"></i><i style="--a:60deg;--d:-78px;--c:#f2a900"></i><i style="--a:80deg;--d:-92px;--c:#19b4d8"></i><i style="--a:100deg;--d:-106px;--c:#123d60"></i><i style="--a:120deg;--d:-78px;--c:#075d91"></i><i style="--a:140deg;--d:-92px;--c:#0d78ad"></i><i style="--a:160deg;--d:-106px;--c:#c3262e"></i><i style="--a:180deg;--d:-78px;--c:#f2a900"></i><i style="--a:200deg;--d:-92px;--c:#19b4d8"></i><i style="--a:220deg;--d:-106px;--c:#123d60"></i><i style="--a:240deg;--d:-78px;--c:#075d91"></i><i style="--a:260deg;--d:-92px;--c:#0d78ad"></i><i style="--a:280deg;--d:-106px;--c:#c3262e"></i><i style="--a:300deg;--d:-78px;--c:#f2a900"></i><i style="--a:320deg;--d:-92px;--c:#19b4d8"></i><i style="--a:340deg;--d:-106px;--c:#123d60"></i></div>
+                <svg class="tick" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="tick-circle" cx="60" cy="60" r="56" />
+                    <path class="tick-mark" d="M35 62 L52 79 L86 44" />
+                </svg>
+            </div>
+            <span class="eyebrow">REGISTRATION CONFIRMED</span>
+            <h2 id="success-title">Thank you for registering!</h2>
+            <p class="lead" id="success-text">We look forward to welcoming you at Invest Telangana Global Summit 2026.</p>
+
+            <div class="pass">
+                <div class="pass-head"><b>INVEST TELANGANA GLOBAL SUMMIT 2026</b><span>Stall No. 49B</span></div>
+                <dl>
+                    <div>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
+                        <span><dt>Visitor</dt><dd id="success-name">&ndash;</dd></span>
+                    </div>
+                    <div>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
+                        <span><dt>Registered as</dt><dd id="success-type">&ndash;</dd></span>
+                    </div>
+                    <div>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M3 10h18M8 2v4M16 2v4" /></svg>
+                        <span><dt>Date</dt><dd>7 &middot; 8 &middot; 9 December 2026</dd></span>
+                    </div>
+                    <div>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+                        <span><dt>Venue</dt><dd>Stall No. 49B, Bharat Future City, Hyderabad</dd></span>
+                    </div>
+                </dl>
+            </div>
+
+            <button type="button" class="submit" id="success-done" onclick="closeSuccess()">Done</button>
+        </div>
+    </div>
+
+    <script>
+        // Show the form for the chosen registration type (and clear the other one)
+        function chooseType(type) {
+            document.querySelectorAll('.reg-form').forEach(f => {
+                const show = f.id === type;
+                if (!show && f.classList.contains('show') && f.clearAll) f.clearAll();
+                f.classList.toggle('show', show);
+            });
+            const form = document.getElementById(type);
+            if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Success screen
+        // details: { name, type: 'individual' | 'business', company }
+        function showSuccess(details) {
+            const { name = '', type = '', company = '' } = details || {};
+            const first = name.split(' ')[0];
+            document.getElementById('success-title').textContent = first ? `Thank you, ${first}!` : 'Thank you for registering!';
+            document.getElementById('success-text').textContent =
+                'Your registration is confirmed. We look forward to welcoming you at Invest Telangana Global Summit 2026.';
+            document.getElementById('success-name').textContent = name || '–';
+            document.getElementById('success-type').textContent = type === 'business'
+                ? `Business${company ? ' · ' + company : ''}`
+                : 'Individual';
+            const box = document.getElementById('success');
+            box.hidden = false;
+            box.scrollTop = 0;
+            if (navigator.vibrate) navigator.vibrate(40); // a little buzz on phones
+            document.getElementById('success-done').focus({ preventScroll: true });
+        }
+        function closeSuccess() {
+            document.getElementById('success').hidden = true;
+            // Back to the start: no type chosen, no form open
+            document.getElementById('regType').value = '';
+            document.querySelectorAll('.reg-form').forEach(f => f.classList.remove('show'));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('success').hidden) closeSuccess(); });
+    </script>
+    <script>
+        // Our own backend (backend/server.js). Normally it serves this page too, so paths are relative.
+        // When the page is opened from VS Code Live Server (port 5500) instead, talk to the backend directly.
+        // BACKEND_PORT must match PORT in backend/.env.
+        const BACKEND_PORT = 8080;
+        const BACKEND = location.port === '5500' ? `${location.protocol}//${location.hostname}:${BACKEND_PORT}` : '';
+        // Phone number rules for every country (served by the backend from node_modules)
+        document.write(`<script src="${BACKEND}/vendor/libphonenumber.js"><\/script>`);
+    </script>
+    <script>
+        // The SheetPilot key stays on the server.
+        const SHEET_ENDPOINT = `${BACKEND}/api/register`;
+
+        // Country codes: India (default), UAE, and Other (the user types the number with its own +code)
+        const DIAL_CODES = [['IN', 'India +91'], ['AE', 'UAE +971'], ['OTHER', 'Other']];
+        function fillDialCodes(select) {
+            DIAL_CODES.forEach(([code, text]) => select.add(new Option(text, code, code === 'IN', code === 'IN')));
+        }
+
+        // Most digits a number may have: India 10, UAE 9 (without the code); any number with "+code" 15 (world maximum)
+        const MAX_DIGITS = { IN: 10, AE: 9 };
+        const MAX_WITH_CODE = 15;
+
+        // The form's phone number as a valid number for the chosen country, or null
+        function parsePhone(form) {
+            const country = form.querySelector('select[name="phoneCountry"]').value;
+            const p = libphonenumber.parsePhoneNumberFromString(form.querySelector('input[name="phone"]').value.trim(),
+                country === 'OTHER' ? undefined : country);
+            return p && p.isValid() ? p : null;
+        }
+
+        // A clear message for the first wrong field, e.g. "Please fill in Full Name." or that field's own hint
+        function fieldMessage(field) {
+            if (!field) return 'Please check the form and try again.';
+            if (field.type === 'checkbox') return 'Please accept the Terms & Conditions to continue.';
+            const row = field.closest('.phone-row');
+            const labelEl = (row || field).previousElementSibling;
+            const label = labelEl && labelEl.tagName === 'LABEL' ? labelEl.textContent.replace('*', '').trim() : 'this field';
+            if (field.validity.valueMissing) return field.tagName === 'SELECT' ? `Please select ${label}.` : `Please fill in ${label}.`;
+            const hint = (row || field).nextElementSibling;
+            return hint && hint.classList.contains('field-hint') ? hint.textContent : `Please check ${label}.`;
+        }
+
+        document.querySelectorAll('form[data-form-type]').forEach(form => {
+
+            // No browser suggestions or saved-details autofill. Chrome/Edge ignore autocomplete="off" on
+            // name, email and phone fields, but they don't fill fields whose autocomplete value they don't know.
+            const noFill = 'nofill-' + Math.random().toString(36).slice(2, 8);
+            form.querySelectorAll('input:not([type="checkbox"]), select').forEach(f => f.setAttribute('autocomplete', noFill));
+            // Mark a field once the user has typed in it and moved on, so mistakes show in red
+            form.querySelectorAll('input:not([type="checkbox"]), select').forEach(field => {
+                field.addEventListener('blur', () => {
+                    // Tidy text: no spaces at the ends, single spaces inside
+                    if (field.tagName === 'INPUT' && field.type !== 'tel') field.value = field.value.trim().replace(/\s+/g, ' ');
+                    if (field.value.trim()) field.classList.add('touched');
+                });
+            });
+
+            // Names, designation: letters only. Organization / company: letters and numbers.
+            // Anything else (dots, commas, symbols) is dropped as it's typed or pasted
+            form.querySelectorAll('input[name="fullName"], input[name="contactPerson"], input[name="designation"], input[name="organization"], input[name="companyName"]').forEach(nameField => {
+                const allowDigits = nameField.name === 'organization' || nameField.name === 'companyName';
+                const notAllowed = allowDigits ? /[^\p{L}\p{M}0-9 ]/gu : /[^\p{L}\p{M} ]/gu;
+                nameField.addEventListener('input', () => {
+                    const next = nameField.value.replace(notAllowed, '').replace(/^ +/, '').replace(/ {2,}/g, ' ');
+                    if (next !== nameField.value) nameField.value = next;
+                });
+            });
+
+            // Website: people usually type "mychoice.com", so add https:// for them
+            const website = form.querySelector('input[name="website"]');
+            const fixWebsite = () => {
+                const v = website.value.trim().replace(/\s+/g, '');
+                website.value = v && !/^https?:\/\//i.test(v) ? 'https://' + v : v;
+            };
+            if (website) website.addEventListener('blur', fixWebsite);
+
+            // A field the server rejected (e.g. "already registered") shows that reason under it,
+            // and stays red until the user edits it. Then its normal hint comes back.
+            // (Capture phase: this runs before the field's own checks, so they get the final say.)
+            const hintOf = field => (field.closest('.phone-row') || field).nextElementSibling;
+            form.showServerError = (field, message) => {
+                const hint = hintOf(field);
+                if (hint && hint.classList.contains('field-hint')) {
+                    if (hint.dataset.normal === undefined) hint.dataset.normal = hint.textContent;
+                    hint.textContent = message;
+                }
+                field.setCustomValidity(message);
+                field.classList.add('server-invalid', 'touched');
+                field.focus();
+            };
+            const clearServerError = field => {
+                if (!field.classList.contains('server-invalid')) return;
+                field.classList.remove('server-invalid');
+                field.setCustomValidity('');
+                const hint = hintOf(field);
+                if (hint && hint.dataset.normal !== undefined) { hint.textContent = hint.dataset.normal; delete hint.dataset.normal; }
+                if (field.name === 'phone') setDial(dial.value); // phone hint depends on the country code
+            };
+            form.addEventListener('input', e => clearServerError(e.target), true);
+            form.addEventListener('change', e => { if (e.target.name === 'phoneCountry') clearServerError(phone); }, true);
+
+            // Phone: country code dropdown + number, checked against that country's numbering rules
+            const dial = form.querySelector('select[name="phoneCountry"]');
+            const phone = form.querySelector('input[name="phone"]');
+            fillDialCodes(dial);
+            // Keep only digits (and a leading "+"), and stop at the country's digit limit, also on paste
+            const limitPhone = () => {
+                const raw = phone.value;
+                const withCode = raw.trimStart().startsWith('+') || dial.value === 'OTHER';
+                const digits = raw.replace(/\D/g, '').slice(0, withCode ? MAX_WITH_CODE : MAX_DIGITS[dial.value]);
+                const next = (withCode && (digits || raw.includes('+')) ? '+' : '') + digits;
+                if (next !== raw) phone.value = next;
+            };
+            const checkPhone = () => {
+                const v = phone.value.trim();
+                // A number typed with its own "+code" picks that country automatically
+                if (v.startsWith('+')) {
+                    const p = libphonenumber.parsePhoneNumberFromString(v);
+                    if (p && p.country) setDial(['IN', 'AE'].includes(p.country) ? p.country : 'OTHER');
+                }
+                phone.setCustomValidity(v && !parsePhone(form) ? hint.textContent : '');
+            };
+            // "Other" needs the number with its country code, so the placeholder and hint say so
+            const hint = phone.closest('.phone-row').nextElementSibling; // the hint right under the phone row
+            const setDial = code => {
+                dial.value = code;
+                const other = code === 'OTHER';
+                phone.placeholder = other ? 'With country code, e.g. +447400123456'
+                    : code === 'AE' ? '9-digit number, e.g. 501234567' : '10-digit mobile number';
+                hint.textContent = {
+                    IN: 'Enter a valid Indian number: 10 digits, mobiles start with 6, 7, 8 or 9.',
+                    AE: 'Enter a valid UAE number: mobiles start with 5, e.g. 501234567.',
+                    OTHER: 'Enter a valid number starting with + and the country code.',
+                }[code];
+            };
+            phone.addEventListener('input', () => { limitPhone(); checkPhone(); });
+            dial.addEventListener('change', () => { setDial(dial.value); limitPhone(); checkPhone(); if (phone.value.trim()) phone.classList.add('touched'); });
+            setDial('IN');
+
+            // Clear everything: values, red marks, message, phone code back to India
+            form.clearAll = () => {
+                form.querySelectorAll('.server-invalid').forEach(clearServerError);
+                form.reset();
+                setDial('IN');
+                phone.setCustomValidity('');
+                form.classList.remove('was-validated');
+                form.querySelectorAll('.touched').forEach(f => f.classList.remove('touched'));
+                const msg = form.querySelector('.form-msg');
+                msg.textContent = ''; msg.className = 'form-msg';
+            };
+            form.addEventListener('submit', async e => {
+                e.preventDefault();
+                const msg = form.querySelector('.form-msg');
+                const btn = form.querySelector('button[type="submit"]');
+                const show = (text, ok) => { msg.textContent = text; msg.className = 'form-msg ' + (ok ? 'ok' : 'err'); };
+
+                form.querySelectorAll('input[type="text"], input:not([type]), input[type="email"], input[type="url"]')
+                    .forEach(f => { f.value = f.value.trim().replace(/\s+/g, ' '); });
+                if (website && website.value) fixWebsite();
+                if (!form.checkValidity()) {
+                    form.classList.add('was-validated');
+                    const bad = form.querySelector('input:invalid, select:invalid');
+                    show(fieldMessage(bad), false);
+                    bad && bad.focus();
+                    return;
+                }
+
+                const data = new URLSearchParams(new FormData(form));
+                data.set('formType', form.dataset.formType);
+                data.set('phone', parsePhone(form).formatInternational()); // e.g. +91 98765 43210
+                if (!data.has('termsAccepted')) data.set('termsAccepted', 'No');
+
+                btn.disabled = true; const label = btn.textContent; btn.textContent = 'Submitting…';
+                let res;
+                try {
+                    res = await fetch(SHEET_ENDPOINT, { method: 'POST', body: data });
+                } catch {
+                    // No reply at all: offline, or the server isn't running
+                    show('Could not reach the registration server. Please check your internet connection and try again.', false);
+                    btn.disabled = false; btn.textContent = label;
+                    return;
+                }
+                try {
+                    const out = await res.json().catch(() => ({}));
+                    if (out.ok) {
+                        // First name for a personal touch, e.g. "Ravi, your registration has been received."
+                        const who = {
+                            name: form.querySelector('[name="fullName"], [name="contactPerson"]').value.trim(),
+                            type: form.dataset.formType,
+                            company: (form.querySelector('[name="companyName"]') || {}).value || '',
+                        };
+                        form.clearAll();
+                        showSuccess(who);
+                        return;
+                    }
+                    // The server says what's wrong; highlight that field if it names one
+                    const field = out.field && form.querySelector(`[name="${out.field}"]`);
+                    if (field) form.showServerError(field, out.error);
+                    show(out.error || 'We could not save your registration right now. Please try again in a minute.', false);
+                } finally {
+                    btn.disabled = false; btn.textContent = label;
+                }
+            });
+        });
+
+        // Opened as index.html#individual or #business: open that form straight away
+        function openLinkedForm() {
+            const linkedType = location.hash.slice(1);
+            if (linkedType === 'individual' || linkedType === 'business') {
+                document.getElementById('regType').value = linkedType;
+                chooseType(linkedType);
+            }
+        }
+        openLinkedForm();
+        window.addEventListener('hashchange', openLinkedForm);
+
+        // "Already registered? Check here": ask the server whether this mobile / email / name is in the sheet
+        {
+            const form = document.getElementById('lookupForm');
+            const by = document.getElementById('lookupBy');
+            const q = document.getElementById('lookupQ');
+            const btn = document.getElementById('lookupBtn');
+            const result = document.getElementById('lookupResult');
+            const PLACEHOLDER = { all: 'Mobile, Email or Name', phone: 'Mobile Number', email: 'Email Address', name: 'Full Name' };
+            q.setAttribute('autocomplete', 'nofill-' + Math.random().toString(36).slice(2, 8)); // no browser suggestions
+            const show = (kind, text) => { result.className = `lookup-result ${kind}`; result.textContent = text; result.hidden = false; };
+            const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+            const ICONS = {
+                phone: svg('<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>'),
+                mail: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
+                target: svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>'),
+                case: svg('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'),
+                globe: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
+            };
+            // One registered person: name + Individual/Business, then only the details they filled in
+            const detailsCard = m => {
+                const card = document.createElement('div');
+                card.className = 'reg-details';
+                const el = (tag, cls, text) => Object.assign(document.createElement(tag), cls ? { className: cls } : {}, text != null ? { textContent: text } : {});
+                // Header: initials circle, name with "Designation · Organization" under it, and the registration type
+                const head = el('div', 'reg-details-head');
+                const initials = (m.name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+                const who = el('div', 'reg-who');
+                who.append(el('b', '', m.name || '–'), el('small', '', [m.designation, m.organization].filter(Boolean).join(' · ') || 'Registered visitor'));
+                head.append(el('span', 'reg-avatar', initials), who);
+                if (m.type) head.append(el('span', 'reg-badge', m.type));
+                // Details with a small icon each; only the ones they filled in
+                const dl = el('dl');
+                [
+                    ['Mobile', m.phone, ICONS.phone], ['Email', m.email, ICONS.mail],
+                    ['Purpose of Visit', m.purpose, ICONS.target], ['Business Type', m.businessType, ICONS.case],
+                    ['Website', m.website, ICONS.globe],
+                ].forEach(([label, value, icon]) => {
+                    if (!value) return;
+                    const row = el('div');
+                    const ico = el('span', 'reg-ico');
+                    ico.innerHTML = icon; // fixed icon markup from ICONS, never data from the sheet
+                    const text = el('span');
+                    text.append(el('dt', '', label), el('dd', '', value));
+                    row.append(ico, text);
+                    dl.append(row);
+                });
+                card.append(head, dl);
+                return card;
+            };
+            by.addEventListener('change', () => {
+                q.placeholder = PLACEHOLDER[by.value];
+                q.inputMode = { phone: 'tel', email: 'email' }[by.value] || 'text';
+                result.hidden = true;
+                q.focus();
+            });
+            form.addEventListener('submit', async e => {
+                e.preventDefault();
+                const v = q.value.trim();
+                if (!v) { show('error', `Please enter a ${PLACEHOLDER[by.value].toLowerCase()} to search.`); q.focus(); return; }
+                btn.disabled = true; btn.textContent = 'Searching…';
+                try {
+                    const res = await fetch(`${BACKEND}/api/lookup`, { method: 'POST', body: new URLSearchParams({ by: by.value, q: v }) });
+                    const out = await res.json().catch(() => ({}));
+                    if (!out.ok) return show('error', out.error || 'Could not check right now. Please try again.');
+                    if (out.matches.length) {
+                        show('found', out.matches.length === 1
+                            ? '✅ You\'re already registered. Your details:'
+                            : `✅ ${out.matches.length} registrations found:`);
+                        out.matches.forEach(m => result.appendChild(detailsCard(m)));
+                    } else {
+                        show('missing', '❌ Not registered yet. Please select a registration type below to register.');
+                        document.getElementById('regType').focus();
+                    }
+                } catch {
+                    show('error', 'Could not reach the server. Please check the connection and try again.');
+                } finally {
+                    btn.disabled = false; btn.textContent = 'Search';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
